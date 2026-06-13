@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Scanner</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 540px;
+      min-width: 540px;
+      max-width: 540px;
+      min-height: 620px;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    .app {
+      padding: 24px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      color: white;
+      letter-spacing: 0.5px;
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #93c5fd;
+    }
+
+    .logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #2563eb, #9333ea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+    }
+
+    .logo::before {
+      content: "";
+      width: 0;
+      height: 0;
+      margin-left: 5px;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 18px solid white;
+    }
+
+    .scan-btn {
+      width: 100%;
+      border: none;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+    }
+
+    .scan-btn:hover {
+      opacity: 0.96;
+    }
+
+    .status {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e5e7eb;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .video-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .video-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .video-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .video-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.18);
+      color: #93c5fd;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge.hls {
+      background: rgba(124, 58, 237, 0.22);
+      color: #c4b5fd;
+    }
+
+    .badge.direct {
+      background: rgba(22, 163, 74, 0.20);
+      color: #86efac;
+    }
+
+    .video-url {
+      padding: 12px;
+      border-radius: 12px;
+      background: #020617;
+      color: #bfdbfe;
+      font-size: 12px;
+      line-height: 1.5;
+      word-break: break-all;
+      max-height: 70px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-btn {
+      flex: 1;
+      border: none;
+      padding: 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      opacity: 0.94;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 14px;
+      border-radius: 18px;
+      background: #111827;
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .small-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <h1>Video Scanner</h1>
+        <p>Find videos from the current tab</p>
+      </div>
+
+      <div class="logo"></div>
+    </div>
+
+    <button id="scanBtn" class="scan-btn">Scan Videos</button>
+
+    <div id="status" class="status">
+      Play the video first, then scan.
+    </div>
+
+    <div class="small-note">
+      Downloads MP4 using local yt-dlp with cookies/auth headers from your browser session.
+    </div>
+
+    <div id="videoList" class="video-list"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

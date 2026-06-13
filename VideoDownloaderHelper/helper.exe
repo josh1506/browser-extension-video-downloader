@@ -1,0 +1,13 @@
+{
+  "name": "com.videoscanner.downloader",
+  "description": "Video Scanner Native Downloader",
+  "path": "C:\\Windows\\System32\\cmd.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://mjgiafnfmldpeonbnnenmnctbgnlbcja/"
+  ],
+  "args": [
+    "/c",
+    "C:\\VideoDownloaderHelper\\helper.bat"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "com.videoscanner.downloader",
+  "description": "Video Scanner Native Downloader",
+  "path": "C:\\VideoDownloaderHelper\\helper.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://YOUR_EXTENSION_ID_HERE/"
+  ]
+}
